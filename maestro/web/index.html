@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Agent Maestro</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#board">Skip to board</a>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h1>Agent Maestro</h1>
+      <span class="badge-ro" title="This board never runs, merges or deploys anything">read only</span>
+    </div>
+    <div class="actions">
+      <span id="updated" class="muted" aria-live="polite"></span>
+      <button id="refresh" type="button" class="btn" aria-label="Refresh now">Refresh</button>
+      <button id="toggle-sessions" type="button" class="btn desktop-only" aria-controls="sessions" aria-expanded="true">Hide sessions</button>
+      <button id="theme" type="button" class="btn" aria-pressed="false">Theme: auto</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Views">
+    <button type="button" class="tab" id="tab-board" aria-controls="board" aria-pressed="true">Board</button>
+    <button type="button" class="tab" id="tab-sessions" aria-controls="sessions" aria-pressed="false">Sessions <span id="sessions-count" class="count">0</span></button>
+  </nav>
+
+  <nav id="summary" class="summary" aria-label="Cards per column"></nav>
+
+  <div id="problems" class="problems" role="status" hidden>
+    <details>
+      <summary id="problems-summary">Problems</summary>
+      <ul id="problems-list"></ul>
+    </details>
+  </div>
+
+  <div class="layout">
+    <main id="board" class="board" aria-label="Kanban board" tabindex="-1">
+      <p class="loading muted">Loading board...</p>
+    </main>
+    <aside id="sessions" class="sessions" aria-labelledby="sessions-title">
+      <h2 id="sessions-title">Sessions</h2>
+      <ul id="sessions-list" class="session-list"></ul>
+      <p id="sessions-empty" class="empty" hidden>No sessions. Enable an adapter in config.json (for example "demo") to list them here.</p>
+    </aside>
+  </div>
+
+  <footer class="footer muted">
+    <span id="version">Agent Maestro</span>
+    <span>Local and read only. Nothing here runs agent work.</span>
+  </footer>
+</body>
+</html>

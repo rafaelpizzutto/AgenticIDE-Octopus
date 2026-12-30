@@ -1,0 +1,116 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Check out
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke test on a clean home
+        env:
+          MAESTRO_HOME: ${{ runner.temp }}/maestro-home
+        run: |
+          python3 -m maestro --version
+          python3 -m maestro init --demo
+          python3 -m maestro list
+          python3 -m maestro doctor --json
+
+      - name: No em dash or en dash anywhere
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          banned = (chr(0x2014), chr(0x2013))
+          hits = []
+          for path in pathlib.Path(".").rglob("*"):
+              if ".git" in path.parts or not path.is_file():
+                  continue
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              for number, line in enumerate(text.splitlines(), 1):
+                  if any(ch in line for ch in banned):
+                      hits.append(f"{path}:{number}")
+          if hits:
+              print("Em dash or en dash found. Use a period, comma or colon instead:")
+              print("\n".join(hits))
+              sys.exit(1)
+          PY
+
+      - name: No local home paths or compiled files in the tree
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          needles = ("/" + "home/", "/" + "Users/")
+          hits = []
+          for path in pathlib.Path(".").rglob("*"):
+              if ".git" in path.parts or not path.is_file():
+                  continue
+              if path.suffix in (".pyc", ".pyo"):
+                  continue  # created by the test run above; never committed (.gitignore)
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              if any(n in text for n in needles):
+                  hits.append(str(path))
+          if hits:
+              print("Absolute home paths found (publish via git only, never a zip of a working tree):")
+              print("\n".join(hits))
+              sys.exit(1)
+          PY
+
+      - name: No third party imports
+        run: |
+          python3 - <<'PY'
+          import ast, pathlib, sys
+          allowed = set(sys.stdlib_module_names) | {"maestro", "tests"}
+          allowed |= {p.stem for p in pathlib.Path("tests").glob("*.py")}
+          bad = []
+          for path in pathlib.Path(".").rglob("*.py"):
+              if ".git" in path.parts:
+                  continue
+              tree = ast.parse(path.read_text(encoding="utf-8"))
+              for node in ast.walk(tree):
+                  names = []
+                  if isinstance(node, ast.Import):
+                      names = [a.name for a in node.names]
+                  elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                      names = [node.module]
+                  for name in names:
+                      top = name.split(".")[0]
+                      if top not in allowed:
+                          bad.append(f"{path}: {name}")
+          if bad:
+              print("Non standard library imports found:")
+              print("\n".join(bad))
+              sys.exit(1)
+          PY

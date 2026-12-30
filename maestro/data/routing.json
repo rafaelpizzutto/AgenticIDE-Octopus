@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "fallback": "routine",
+  "kinds": {
+    "critical": {
+      "label": "Critical code (money, security, auth, access rules, migrations)",
+      "engine": "codex",
+      "reviewer": "claude"
+    },
+    "geometry": {
+      "label": "Geometry, 3D and numeric computation",
+      "engine": "claude",
+      "reviewer": "codex"
+    },
+    "planning": {
+      "label": "Planning and architecture",
+      "engine": "claude",
+      "reviewer": "codex"
+    },
+    "docs": {
+      "label": "Documentation and copy",
+      "engine": "claude",
+      "reviewer": "codex"
+    },
+    "routine": {
+      "label": "Routine code",
+      "engine": "claude",
+      "reviewer": "tests"
+    }
+  },
+  "rules": [
+    {"kind": "critical", "pattern": "\\b(payment|payments|billing|invoice|refund|charge|money|wallet|ledger|price|pricing)\\b"},
+    {"kind": "critical", "pattern": "\\b(security|secret|secrets|token|password|credential|credentials|auth|authn|authz|login|oauth|permission|permissions|rls|encrypt|encryption|csrf|xss)\\b"},
+    {"kind": "critical", "pattern": "\\b(rls|access|security|password|retention|cors|content security|row level security) polic(y|ies)\\b"},
+    {"kind": "critical", "pattern": "\\b(migration|migrations|schema change|alter table|drop table|backfill)\\b"},
+    {"kind": "geometry", "pattern": "\\b(geometry|geometric|3d|mesh|vector|vectors|matrix|matrices|quaternion|rotation|collision|physics|numeric|numerical|calculation|interpolation)\\b"},
+    {"kind": "planning", "pattern": "\\b(plan|planning|architecture|architect|design doc|rfc|roadmap|proposal|tradeoff|trade-off)\\b"},
+    {"kind": "docs", "pattern": "\\b(readme|docs|documentation|changelog|tutorial|typo|copy edit)\\b"}
+  ]
+}
