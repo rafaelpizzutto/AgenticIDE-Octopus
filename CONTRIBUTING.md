@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Agent Maestro stays small on purpose, so the rules are strict and short.
+Thanks for helping. AgenticIDE Octopus stays small on purpose, so the rules are strict and short.
 
 ## Ground rules
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-Agent Maestro v0.1 is a read-only control room. Everything below is **future work**. None of it exists today, and
+AgenticIDE Octopus v0.1 is a read-only control room. Everything below is **future work**. None of it exists today, and
 nothing that executes work will ship until the approver daemon described first is in place.
 
 ## Principle: execution only through a separate approver
@@ -34,7 +34,7 @@ Until that daemon exists, reviewed and tested, the items below stay as designs.
 
 ## Not planned
 
-- Remote hosting or multi user accounts. Agent Maestro is local first.
+- Remote hosting or multi user accounts. AgenticIDE Octopus is local first.
 - Calling an LLM to route work. Routing stays deterministic and auditable.
 
 Ideas and feedback are welcome in issues. Security sensitive design questions go through [SECURITY.md](../SECURITY.md).

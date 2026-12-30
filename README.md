@@ -1,8 +1,8 @@
-# Agent Maestro
+# AgenticIDE Octopus
 
 A local, read-only control room for your coding agents.
 
-Agent Maestro gives you one browser tab with two things:
+AgenticIDE Octopus gives you one browser tab with two things:
 
 - a **Kanban board** of the work you asked your agents to do (requested, running, needs you, in review, ready, done);
 - a **session list** that shows which agent sessions exist on your machine and what state they are in.
@@ -16,7 +16,7 @@ exact commit that was built.
 ## Why
 
 If you run more than one coding agent (Claude Code, Codex, others), the real questions during the day are simple:
-what is running, what is waiting for me, what was reviewed and by whom. Agent Maestro answers them from local files
+what is running, what is waiting for me, what was reviewed and by whom. AgenticIDE Octopus answers them from local files
 and local commands, without sending anything anywhere and without touching your repositories.
 
 ## What v0.1 is, and what it is not
@@ -41,7 +41,7 @@ gated behind a separate approver daemon with device signatures. It is not in thi
 
 ```sh
 # from your clone of this repository (replace the URL with wherever you got it)
-cd agent-maestro
+cd agenticide-octopus
 
 # Create a state directory with synthetic demo data
 python3 -m maestro init --demo
@@ -102,7 +102,7 @@ Otherwise the card stays in **in review**, with the reason shown on the card. Th
 `approve` needs the `--sha` the reviewer read and is refused when the reviewer would not pass these checks, `merge` is refused unless the current review is
 valid, and `request_changes`, `reopen` or a new `--sha` clear the previous review.
 
-The check is declarative, an honor system: Agent Maestro trusts the engine names you type. Model families are
+The check is declarative, an honor system: AgenticIDE Octopus trusts the engine names you type. Model families are
 detected from the name prefix (`claude`, `codex`, `gpt`, `gemini` and others); an unknown name counts as its own
 family, so `--by tests` or `--by me` passes as "another family". It keeps an agent from silently approving its own
 work, it does not prove who reviewed.
@@ -124,7 +124,7 @@ route.
 
 ## Configuration
 
-State lives outside the code, in `MAESTRO_HOME` (default `~/.local/share/agent-maestro`):
+State lives outside the code, in `MAESTRO_HOME` (default `~/.local/share/agenticide-octopus`):
 
 ```
 MAESTRO_HOME/

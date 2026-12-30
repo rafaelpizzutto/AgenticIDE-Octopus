@@ -1,4 +1,4 @@
-/* Agent Maestro board. Read only: GET requests only, all data rendered with textContent. */
+/* AgenticIDE Octopus board. Read only: GET requests only, all data rendered with textContent. */
 (function () {
   "use strict";
 
@@ -309,7 +309,7 @@
 
   function loadVersion() {
     getJSON("/api/version").then(function (v) {
-      if (v && v.version) { document.getElementById("version").textContent = "Agent Maestro " + str(v.version); }
+      if (v && v.version) { document.getElementById("version").textContent = "AgenticIDE Octopus " + str(v.version); }
     }).catch(function () { /* footer keeps its default */ });
   }
 

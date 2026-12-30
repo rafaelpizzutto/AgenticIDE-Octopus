@@ -1,6 +1,6 @@
 """MAESTRO_HOME location, creation and configuration.
 
-State lives outside the code, in MAESTRO_HOME (default ~/.local/share/agent-maestro).
+State lives outside the code, in MAESTRO_HOME (default ~/.local/share/agenticide-octopus).
 Every file read here is treated as untrusted: size limited, symlinks refused,
 only regular files accepted.
 """
@@ -30,7 +30,7 @@ def home_dir() -> Path:
     raw = os.environ.get("MAESTRO_HOME", "").strip()
     if raw and "\x00" not in raw:
         return Path(raw).expanduser().absolute()
-    return Path.home() / ".local" / "share" / "agent-maestro"
+    return Path.home() / ".local" / "share" / "agenticide-octopus"
 
 
 def _owner_ok(st) -> bool:

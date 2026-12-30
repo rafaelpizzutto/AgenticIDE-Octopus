@@ -1,4 +1,4 @@
-# Agent Maestro (working name): v0.1 specification
+# AgenticIDE Octopus: v0.1 specification
 
 A local, read-only control room for coding agents: a Kanban board and a session list in the browser, plus a
 deterministic "maestro" that suggests which engine builds and which one reviews. Inspired by the ideas of
@@ -12,7 +12,7 @@ Orca (run/task/dispatch contract) and Hermes Agent (review states). No code is c
   and /api/board never runs them. Cross site requests (foreign Origin, Sec-Fetch-Site other than same-origin/none) get 403.
 - Server binds 127.0.0.1 only. Refuses other binds. Checks the Host header (DNS rebinding). Strict CSP
   (default-src 'self'), X-Content-Type-Options, no CORS. All data is rendered with textContent, never innerHTML.
-- State lives outside the code, in MAESTRO_HOME (default ~/.local/share/agent-maestro), created 0700. An existing
+- State lives outside the code, in MAESTRO_HOME (default ~/.local/share/agenticide-octopus), created 0700. An existing
   directory must be a real directory owned by the user with mode 0700, or commands refuse to use it.
 - Everything that reads files treats content as untrusted: size limits, no symlink following, no path traversal.
 - Only synthetic data. No real names, hosts, domains, IDs, e-mails, paths of any real person or company.

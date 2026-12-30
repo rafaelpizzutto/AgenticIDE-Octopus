@@ -36,7 +36,7 @@ def _home_dir() -> Path:
         env = os.environ.get("MAESTRO_HOME")
         if env:
             return Path(env).expanduser()
-        return Path.home() / ".local" / "share" / "agent-maestro"
+        return Path.home() / ".local" / "share" / "agenticide-octopus"
 
 
 def _read_json(path: Path) -> dict:

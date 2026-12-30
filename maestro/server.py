@@ -1,4 +1,4 @@
-"""Read only HTTP server for the Agent Maestro board.
+"""Read only HTTP server for the AgenticIDE Octopus board.
 
 Binds 127.0.0.1 only, serves GET and HEAD, checks the Host header against
 DNS rebinding, refuses cross site requests (Origin, Sec-Fetch-Site), sends a
@@ -258,7 +258,7 @@ class MaestroHandler(BaseHTTPRequestHandler):
             home = self.server.maestro_home  # type: ignore[attr-defined]
             try:
                 if path == "/api/version":
-                    payload = {"name": "agent-maestro", "version": _version(), "read_only": True}
+                    payload = {"name": "agenticide-octopus", "version": _version(), "read_only": True}
                 elif path == "/api/sessions":
                     sessions, problems = self.server.session_cache.get()  # type: ignore[attr-defined]
                     payload = {"sessions": sessions, "problems": problems, "generated_at": _now_iso()}

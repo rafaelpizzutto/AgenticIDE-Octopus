@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-maestro"
+name = "agenticide-octopus"
 version = "0.1.0"
 description = "Local, read only control room for coding agents: Kanban board, session list and a deterministic build and review router."
 readme = "README.md"
@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.scripts]
-agent-maestro = "maestro.cli:main"
+agenticide-octopus = "maestro.cli:main"
 
 [tool.setuptools]
 packages = ["maestro", "maestro.adapters"]

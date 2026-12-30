@@ -1,4 +1,4 @@
-"""Installation checks for Agent Maestro. Read only: it never changes files."""
+"""Installation checks for AgenticIDE Octopus. Read only: it never changes files."""
 
 from __future__ import annotations
 

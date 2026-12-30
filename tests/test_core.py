@@ -76,7 +76,7 @@ class TestHome(TempHome):
 
     def test_home_dir_default(self):
         with mock.patch.dict(os.environ, {"MAESTRO_HOME": ""}):
-            self.assertEqual(home.home_dir(), Path.home() / ".local" / "share" / "agent-maestro")
+            self.assertEqual(home.home_dir(), Path.home() / ".local" / "share" / "agenticide-octopus")
 
     def test_ensure_home_creates_0700(self):
         p = home.ensure_home()

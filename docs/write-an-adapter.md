@@ -1,6 +1,6 @@
 # Write a session adapter
 
-An adapter teaches Agent Maestro how to **list** the sessions of one agent engine. Adapters never act on sessions.
+An adapter teaches AgenticIDE Octopus how to **list** the sessions of one agent engine. Adapters never act on sessions.
 
 ## The contract
 

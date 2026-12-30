@@ -1,8 +1,8 @@
-# Agent Maestro
+# AgenticIDE Octopus
 
 Uma sala de controle local e somente leitura para os seus agentes de código.
 
-O Agent Maestro mostra, numa aba do navegador:
+O AgenticIDE Octopus mostra, numa aba do navegador:
 
 - um **quadro Kanban** do trabalho pedido aos agentes (pedido, rodando, precisa de você, em revisão, pronto, feito);
 - uma **lista de sessões** com as sessões de agente que existem na sua máquina e o estado de cada uma.
@@ -34,7 +34,7 @@ Python 3.11 ou mais novo. Só a biblioteca padrão: sem pacotes de terceiros, se
 
 ```sh
 # a partir do seu clone deste repositório
-cd agent-maestro
+cd agenticide-octopus
 
 # Cria o diretório de estado com dados de demonstração sintéticos
 python3 -m maestro init --demo
@@ -71,7 +71,7 @@ declarativa (sistema de honra): o maestro confia nos nomes de motor digitados.
 
 ## Configuração
 
-O estado fica fora do código, em `MAESTRO_HOME` (padrão `~/.local/share/agent-maestro`, criado com modo 0700):
+O estado fica fora do código, em `MAESTRO_HOME` (padrão `~/.local/share/agenticide-octopus`, criado com modo 0700):
 `config.json`, `routing.json` opcional (substitui a tabela de roteamento padrão) e `tickets/<id>.json`.
 
 Os adaptadores de sessão vêm **desligados**. Para ligar, liste pelo nome em `config.json`:

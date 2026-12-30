@@ -76,7 +76,7 @@ class InstallerTest(TempEnv):
         clone = self.copy_clone("clone")
         res = self.install(clone)
         self.assertEqual(res.returncode, 0, res.stderr)
-        launcher = self.root / "fakehome" / ".local" / "bin" / "agent-maestro"
+        launcher = self.root / "fakehome" / ".local" / "bin" / "agenticide-octopus"
         self.assertIn(" -I ", launcher.read_text())
         evil = self.root / "evil"
         (evil / "maestro").mkdir(parents=True)
@@ -88,14 +88,14 @@ class InstallerTest(TempEnv):
                              capture_output=True, text=True, timeout=60)
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         self.assertNotIn("PLANTED", res.stdout + res.stderr)
-        self.assertIn("agent-maestro", res.stdout)
+        self.assertIn("agenticide-octopus", res.stdout)
 
     def test_refuses_clone_path_with_shell_characters(self):
         clone = self.copy_clone("x$(touch pwned)")
         res = self.install(clone)
         self.assertNotEqual(res.returncode, 0)
         self.assertFalse((self.root / "pwned").exists())
-        self.assertFalse((self.root / "fakehome" / ".local" / "bin" / "agent-maestro").exists())
+        self.assertFalse((self.root / "fakehome" / ".local" / "bin" / "agenticide-octopus").exists())
 
     def test_refuses_python_with_quote(self):
         clone = self.copy_clone("clone")
@@ -104,24 +104,24 @@ class InstallerTest(TempEnv):
         (odd / "python3").symlink_to(sys.executable)
         res = self.install(clone, {"PYTHON": str(odd / "python3")})
         self.assertNotEqual(res.returncode, 0)
-        self.assertFalse((self.root / "fakehome" / ".local" / "bin" / "agent-maestro").exists())
+        self.assertFalse((self.root / "fakehome" / ".local" / "bin" / "agenticide-octopus").exists())
 
     def test_refuses_symlinked_target(self):
         clone = self.copy_clone("clone")
         bindir = self.root / "fakehome" / ".local" / "bin"
         bindir.mkdir(parents=True)
         victim = self.root / "victim"
-        victim.write_text("agent-maestro launcher\nkeep")
-        (bindir / "agent-maestro").symlink_to(victim)
+        victim.write_text("agenticide-octopus launcher\nkeep")
+        (bindir / "agenticide-octopus").symlink_to(victim)
         res = self.install(clone)
         self.assertNotEqual(res.returncode, 0)
-        self.assertEqual(victim.read_text(), "agent-maestro launcher\nkeep")
+        self.assertEqual(victim.read_text(), "agenticide-octopus launcher\nkeep")
 
     def test_dangling_symlink_target_refused(self):
         clone = self.copy_clone("clone")
         bindir = self.root / "fakehome" / ".local" / "bin"
         bindir.mkdir(parents=True)
-        (bindir / "agent-maestro").symlink_to(self.root / "nowhere")
+        (bindir / "agenticide-octopus").symlink_to(self.root / "nowhere")
         res = self.install(clone)
         self.assertNotEqual(res.returncode, 0)
         self.assertFalse((self.root / "nowhere").exists())

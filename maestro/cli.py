@@ -1,4 +1,4 @@
-"""Command line interface for Agent Maestro.
+"""Command line interface for AgenticIDE Octopus.
 
 Subcommands: init [--demo], new, list, move, suggest, serve, doctor, --version.
 The CLI only edits ticket files in MAESTRO_HOME. It never runs agent work.
@@ -306,7 +306,7 @@ def cmd_serve(args) -> int:
     except (OSError, ValueError) as exc:
         _err(f"cannot start server: {exc}")
         return 1
-    print(f"Agent Maestro on http://127.0.0.1:{port}/ (read only, Ctrl+C to stop)")
+    print(f"AgenticIDE Octopus on http://127.0.0.1:{port}/ (read only, Ctrl+C to stop)")
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
@@ -323,8 +323,8 @@ def cmd_doctor(args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="maestro", description="Agent Maestro: read only control room for coding agents.")
-    p.add_argument("--version", action="version", version=f"agent-maestro {VERSION}")
+    p = argparse.ArgumentParser(prog="maestro", description="AgenticIDE Octopus: read only control room for coding agents.")
+    p.add_argument("--version", action="version", version=f"agenticide-octopus {VERSION}")
     sub = p.add_subparsers(dest="command")
 
     s = sub.add_parser("init", help="create MAESTRO_HOME")

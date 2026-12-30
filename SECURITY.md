@@ -20,7 +20,7 @@ Only the latest release on the `main` branch receives security fixes while the p
 
 ## Threat model
 
-### What Agent Maestro is
+### What AgenticIDE Octopus is
 
 A local, single user, read-only dashboard. It reads ticket JSON files from `MAESTRO_HOME`, optionally lists agent
 sessions through opt-in adapters, and serves a web UI on the loopback interface. In v0.1 it executes no agent work.
