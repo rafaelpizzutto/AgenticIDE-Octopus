@@ -17,7 +17,7 @@ Orca (run/task/dispatch contract) and Hermes Agent (review states). No code is c
 - Everything that reads files treats content as untrusted: size limits, no symlink following, no path traversal.
 - Only synthetic data. No real names, hosts, domains, IDs, e-mails, paths of any real person or company.
 - Never use the em dash or en dash characters anywhere (code, comments, docs, UI, tests).
-- Documentation in English, plus README.pt-BR.md. License Apache-2.0.
+- Documentation in English, plus README.pt-BR.md. License MIT.
 
 ## Layout and ownership (each builder writes ONLY its own files)
 - core:     maestro/__init__.py (VERSION="0.1.0"), maestro/home.py, maestro/tickets.py, maestro/board.py, tests/test_core.py

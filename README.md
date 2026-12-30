@@ -172,4 +172,4 @@ from Hermes Agent. No code was copied from either.
 
 ## License
 
-[Apache License 2.0](LICENSE).
+[MIT License](LICENSE).

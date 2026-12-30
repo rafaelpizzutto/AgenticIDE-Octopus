@@ -100,4 +100,4 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md): só biblioteca padrão, teste para toda
 
 ## Licença
 
-[Apache License 2.0](LICENSE).
+[MIT License](LICENSE).
