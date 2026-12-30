@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import signal
 import subprocess
 import threading
 import time
@@ -53,9 +54,17 @@ def run_fixed(argv, timeout=DEFAULT_TIMEOUT, max_bytes=DEFAULT_MAX_BYTES):
             stderr=subprocess.DEVNULL,
             shell=False,
             close_fds=True,
+            start_new_session=True,
         )
     except OSError as exc:
         raise AdapterError("cannot start %s (%s)" % (os.path.basename(argv[0]), exc.strerror or type(exc).__name__)) from exc
+
+    def stop():
+        # The whole process group, so a grandchild cannot keep the pipe open.
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except OSError:
+            pass
 
     chunks = []
     state = {"size": 0, "overflow": False}
@@ -80,16 +89,13 @@ def run_fixed(argv, timeout=DEFAULT_TIMEOUT, max_bytes=DEFAULT_MAX_BYTES):
     t.join(timeout)
     timed_out = t.is_alive()
     if timed_out or state["overflow"]:
-        try:
-            proc.kill()
-        except OSError:
-            pass
+        stop()
     try:
         # A child that closes stdout and keeps running still has to meet the deadline.
         proc.wait(timeout=max(0.0, deadline - time.monotonic()) if not state["overflow"] else 2)
     except subprocess.TimeoutExpired:
         timed_out = True
-        proc.kill()
+        stop()
         proc.wait()
     t.join(1)
     try:

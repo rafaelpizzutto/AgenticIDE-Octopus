@@ -165,9 +165,26 @@ def parse_json(data: bytes):
         raise ValueError(f"invalid JSON at line {exc.lineno}") from None
 
 
+def unsafe_reason(path) -> str:
+    """Why a data folder must not be read, or "" when it is private or simply absent.
+
+    Checked on every read, not only at start up: permissions can change while the server runs.
+    """
+    if not os.path.lexists(path):
+        return ""
+    try:
+        verify_private_dir(Path(path))
+    except ValueError as exc:
+        return str(exc)
+    return ""
+
+
 def read_config_raw(home: Path | None = None):
     """Return the raw parsed config.json, None when missing. Raises ValueError when unusable."""
     base = Path(home) if home is not None else home_dir()
+    reason = unsafe_reason(base)
+    if reason:
+        raise ValueError(reason)
     try:
         raw = parse_json(read_small_file(base / "config.json", MAX_CONFIG_BYTES))
     except FileNotFoundError:
@@ -214,6 +231,8 @@ def config(home: Path | None = None) -> dict:
     """Load MAESTRO_HOME/config.json. A missing or broken file (or field) gives defaults."""
     cfg = default_config()
     base = Path(home) if home is not None else home_dir()
+    if unsafe_reason(base):
+        return cfg
     try:
         raw = parse_json(read_small_file(base / "config.json", MAX_CONFIG_BYTES))
     except (OSError, ValueError):

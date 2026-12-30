@@ -16,7 +16,7 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-from maestro.home import _make_private_dir, parse_json, read_small_file
+from maestro.home import _make_private_dir, parse_json, read_small_file, unsafe_reason
 
 ID_RE = re.compile(r"[a-z0-9-]{1,64}")
 SHA_RE = re.compile(r"[0-9a-f]{0,64}")
@@ -173,6 +173,9 @@ def load_all(home: Path) -> tuple[list[dict], list[str]]:
     problems: list[str] = []
     tickets: list[dict] = []
     tdir = tickets_dir(home)
+    reason = unsafe_reason(home) or ("" if tdir.is_symlink() else unsafe_reason(tdir))
+    if reason:
+        return [], [reason]
     if tdir.is_symlink():
         return [], ["tickets directory is a symlink, refusing to read it"]
     if not tdir.exists():
