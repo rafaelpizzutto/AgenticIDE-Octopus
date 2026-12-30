@@ -15,6 +15,7 @@ import os
 import shutil
 import subprocess
 import threading
+import time
 
 DEFAULT_TIMEOUT = 10.0
 DEFAULT_MAX_BYTES = 2 * 1024 * 1024
@@ -75,6 +76,7 @@ def run_fixed(argv, timeout=DEFAULT_TIMEOUT, max_bytes=DEFAULT_MAX_BYTES):
 
     t = threading.Thread(target=reader, daemon=True)
     t.start()
+    deadline = time.monotonic() + timeout
     t.join(timeout)
     timed_out = t.is_alive()
     if timed_out or state["overflow"]:
@@ -83,9 +85,12 @@ def run_fixed(argv, timeout=DEFAULT_TIMEOUT, max_bytes=DEFAULT_MAX_BYTES):
         except OSError:
             pass
     try:
-        proc.wait(timeout=2)
+        # A child that closes stdout and keeps running still has to meet the deadline.
+        proc.wait(timeout=max(0.0, deadline - time.monotonic()) if not state["overflow"] else 2)
     except subprocess.TimeoutExpired:
-        pass
+        timed_out = True
+        proc.kill()
+        proc.wait()
     t.join(1)
     try:
         proc.stdout.close()

@@ -21,6 +21,12 @@ MAX_RULES = 500
 MAX_PATTERN_CHARS = 1000
 
 
+def verify_private_dir(path):
+    from maestro import home
+
+    home.verify_private_dir(path)
+
+
 def _home_dir() -> Path:
     try:
         from maestro.home import home_dir  # type: ignore
@@ -119,6 +125,9 @@ def load_table(home: Path | str | None = None) -> tuple[dict, str, list[str]]:
     base = Path(home) if home is not None else _home_dir()
     override = base / "routing.json"
     try:
+        if os.path.lexists(base):
+            # Rules from a folder other users can reach are never read.
+            verify_private_dir(base)
         table, extra = validate_table(_read_json(override))
         return table, "user", extra
     except FileNotFoundError:
