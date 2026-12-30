@@ -66,7 +66,7 @@ python3 -m maestro doctor
 Eventos de revisão: `start`, `ask`, `request_review`, `request_changes`, `approve`, `merge`, `reopen`. Um card só
 aparece em **pronto** quando `reviewed_by` está preenchido, é diferente de `built_by`, é de outra família de modelo
 e `reviewed_sha` é igual a `sha` (não vazio). Caso contrário, ele fica em **em revisão** com o motivo no card.
-A CLI aplica a mesma regra: `approve` sem revisor válido e `merge` sem revisão válida são recusados. A checagem é
+A CLI aplica a mesma regra: `approve` sem `--sha` ou sem revisor válido e `merge` sem revisão válida são recusados. A checagem é
 declarativa (sistema de honra): o maestro confia nos nomes de motor digitados.
 
 ## Configuração

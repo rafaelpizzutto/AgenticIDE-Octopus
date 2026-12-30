@@ -35,7 +35,7 @@ def check_home(home: Path) -> dict:
     except ValueError as exc:
         if "another user" in str(exc):
             return _check("home", "fail", str(exc))
-        return _check("home", "warn", f"{exc} (expected 0o700)")
+        return _check("home", "fail", f"{exc} (expected 0o700)")
     if home_mod.path_is_indirect(home):
         return _check("home", "warn", f"{home} (0o700) is reached through a symlinked parent directory")
     return _check("home", "ok", f"{home} (0o700)")
@@ -136,7 +136,11 @@ def run() -> list[dict]:
     except Exception as exc:
         checks.append(_check("home", "fail", f"cannot resolve MAESTRO_HOME ({exc})"))
         return checks + [check_web()]
-    checks += [check_home(home), check_config(home), check_tickets(home),
+    home_check = check_home(home)
+    if home_check["status"] == "fail":
+        # An unsafe home is never read: its config could turn on an adapter.
+        return checks + [home_check, check_router(), check_web()]
+    checks += [home_check, check_config(home), check_tickets(home),
                check_router(), check_sessions(home), check_web()]
     return checks
 

@@ -162,10 +162,10 @@ class DoctorTest(unittest.TestCase):
         (self.home / "config.json").write_text(json.dumps({"adapters": [], "port": 0}))
         self.assertEqual(self.by_name()["config"]["status"], "fail")
 
-    def test_loose_permissions_warn(self):
+    def test_loose_permissions_fail(self):
         run_cli("init")
         self.home.chmod(0o755)
-        self.assertEqual(self.by_name()["home"]["status"], "warn")
+        self.assertEqual(self.by_name()["home"]["status"], "fail")
 
     def test_text_output(self):
         run_cli("init", "--demo")

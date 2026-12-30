@@ -83,7 +83,7 @@ the suggestion as "suggested" otherwise. `start` without `--by` records the sugg
 | `init [--demo]` | Creates `MAESTRO_HOME` (mode 0700). `--demo` adds synthetic tickets and demo sessions. |
 | `new TITLE [--project P]` | Creates a ticket in `requested`. |
 | `list [--json]` | Prints your tickets and the column the board shows them in (`--json` for machine output). |
-| `move ID EVENT [--by ENGINE] [--sha SHA]` | Applies a review event to a ticket. `request_review` needs `--sha`, `approve` needs `--by`. |
+| `move ID EVENT [--by ENGINE] [--sha SHA]` | Applies a review event to a ticket. `request_review` needs `--sha`, `approve` needs `--by` and `--sha`. |
 | `suggest TITLE` | Prints the suggested kind, builder, reviewer and the reason. |
 | `serve [--port N]` | Starts the read-only web UI on 127.0.0.1. |
 | `doctor [--json]` | Checks Python version, home permissions, config and adapters. |
@@ -99,7 +99,7 @@ rejected. A card only appears in **ready** when all of these are true:
 3. `reviewed_sha` equals `sha`, and neither is empty.
 
 Otherwise the card stays in **in review**, with the reason shown on the card. The CLI enforces the same gate:
-`approve` is refused when the reviewer would not pass these checks, `merge` is refused unless the current review is
+`approve` needs the `--sha` the reviewer read and is refused when the reviewer would not pass these checks, `merge` is refused unless the current review is
 valid, and `request_changes`, `reopen` or a new `--sha` clear the previous review.
 
 The check is declarative, an honor system: Agent Maestro trusts the engine names you type. Model families are

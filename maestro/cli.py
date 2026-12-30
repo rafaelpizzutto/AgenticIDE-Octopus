@@ -7,7 +7,10 @@ The CLI only edits ticket files in MAESTRO_HOME. It never runs agent work.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import json
+import os
 import re
 import sys
 from datetime import datetime, timezone
@@ -181,13 +184,33 @@ def _find(items: list, ticket_id: str):
     return None
 
 
-def cmd_move(args) -> int:
-    from maestro import review
-    from maestro import tickets
+@contextlib.contextmanager
+def _move_lock(home):
+    """One review move at a time, so two of them cannot overwrite each other."""
+    fd = os.open(os.path.join(str(home), ".move.lock"), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
 
+
+def cmd_move(args) -> int:
     home = _home_or_err()
     if home is None:
         return 2
+    try:
+        with _move_lock(home):
+            return _move(args, home)
+    except OSError as exc:
+        _err(f"cannot lock the ticket store ({exc.__class__.__name__})")
+        return 2
+
+
+def _move(args, home) -> int:
+    from maestro import review
+    from maestro import tickets
+
     items, _ = tickets.load_all(home)
     t = _find(items, args.id)
     if t is None:
@@ -225,17 +248,23 @@ def cmd_move(args) -> int:
             _err("approve needs --by ENGINE (the reviewer)")
             return 2
         current = t.get("sha") or ""
-        if sha and current and sha != current:
+        if not sha:
+            _err("approve needs --sha SHA (the commit the reviewer actually read)")
+            return 2
+        if sha != current:
             _err(f"--sha {sha} is not the commit under review ({current}); run request_review --sha {sha} first")
             return 2
-        candidate = dict(t, reviewed_by=by, reviewed_sha=sha or current)
+        candidate = dict(t, reviewed_by=by, reviewed_sha=sha)
         ok, reason = review.review_ok(candidate)
         if not ok:
             _err(f"approve refused: {reason}")
             return 2
         t["reviewed_by"] = by
-        t["reviewed_sha"] = sha or current
+        t["reviewed_sha"] = sha
     elif event == "merge":
+        if sha and sha != t.get("sha"):
+            _err(f"merge refused: --sha {sha} is not the reviewed commit ({t.get('sha')})")
+            return 2
         ok, reason = review.review_ok(t)
         if not ok:
             _err(f"merge refused: {reason}")
